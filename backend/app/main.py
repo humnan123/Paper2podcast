@@ -21,17 +21,17 @@ app = FastAPI(
 )
 
 
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.getenv(
-        "CORS_ORIGINS",
-        "http://localhost:5173"
-    ).split(","),
+    allow_origins=[
+        "http://localhost:5173",
+        "https://paper2podcast.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 for r in (
     auth,
