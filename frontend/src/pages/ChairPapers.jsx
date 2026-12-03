@@ -2,25 +2,32 @@ import { useEffect, useState } from "react";
 import { api } from "../api";
 
 export default function ChairPapers() {
+  const [conferences, setConferences] = useState([]);
+  const [conferenceId, setConferenceId] = useState("");
   const [papers, setPapers] = useState([]);
   const [reviewers, setReviewers] = useState([]);
-  const [conference, setConference] = useState(null);
   const [selected, setSelected] = useState({});
 
   useEffect(() => {
-    loadData();
+    (async () => {
+      try {
+        const confs = await api("/chair/conferences");
+        setConferences(confs);
+        if (confs.length > 0) setConferenceId(String(confs[0].id));
+        setReviewers(await api("/reviewers"));
+      } catch (err) {
+        alert(err.message);
+      }
+    })();
   }, []);
 
-  async function loadData() {
+  useEffect(() => {
+    if (conferenceId) loadPapers();
+  }, [conferenceId]);
+
+  async function loadPapers() {
     try {
-      const conferences = await api("/chair/conferences");
-      if (conferences.length === 0) return;
-
-      const conf = conferences[0];
-      setConference(conf);
-
-      setPapers(await api(`/conferences/${conf.id}/papers`));
-      setReviewers(await api("/reviewers"));
+      setPapers(await api(`/conferences/${conferenceId}/papers`));
     } catch (err) {
       alert(err.message);
     }
@@ -37,7 +44,7 @@ export default function ChairPapers() {
       });
       alert("Reviewer assigned");
       setSelected({ ...selected, [paperId]: "" });
-      loadData();
+      loadPapers();
     } catch (err) {
       alert(err.message);
     }
@@ -46,7 +53,23 @@ export default function ChairPapers() {
   return (
     <div style={{ padding: 20 }}>
       <h2>Chairperson Papers</h2>
-      {conference && <h3>Conference: {conference.name}</h3>}
+
+      {conferences.length > 1 && (
+        <p>
+          Conference:{" "}
+          <select
+            value={conferenceId}
+            onChange={(e) => setConferenceId(e.target.value)}
+          >
+            {conferences.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </p>
+      )}
+      {conferences.length === 1 && <h3>Conference: {conferences[0].name}</h3>}
       {papers.length === 0 && <p>No papers yet.</p>}
 
       {papers.map((paper) => (
