@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ChairPapers from "./pages/ChairPapers";
 import {
   BrowserRouter,
   Routes,
@@ -157,7 +158,7 @@ element={
 path="/chair/papers"
 element={
 <Protected allowedRoles={["chairperson"]}>
-<Page title="Chairperson: papers" />
+<ChairPapers />
 </Protected>
 }
 />
