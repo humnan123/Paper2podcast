@@ -28,6 +28,7 @@ pwd_context = CryptContext(
 class RegisterRequest(BaseModel):
     name: str
     email: EmailStr
+    phone: str
     password: str
     role: str = "author"
 
@@ -90,6 +91,8 @@ def register(
 
     new_user = User(
         name=user_data.name,
+        phone=user_data.phone,
+
         email=user_data.email,
         password_hash=hashed_password,
         role=role,
