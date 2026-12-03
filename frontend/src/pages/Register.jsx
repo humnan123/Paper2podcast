@@ -6,6 +6,7 @@ export default function Register() {
 
     const [form, setForm] = useState({
         name: "",
+        phone: "",
         email: "",
         password: "",
         role: "author"
@@ -58,7 +59,16 @@ export default function Register() {
                         })
                     }
                 />
-
+                <input
+    placeholder="Contact Number"
+    value={form.phone}
+    onChange={(e)=>
+        setForm({
+            ...form,
+            phone: e.target.value
+        })
+    }
+/>
 
                 <input
                     placeholder="Email"
