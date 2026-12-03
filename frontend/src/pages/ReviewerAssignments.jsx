@@ -1,173 +1,68 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 
+export default function ReviewerAssignments() {
+  const [rows, setRows] = useState([]);
+  const [error, setError] = useState("");
 
-export default function ReviewerAssignments(){
+  const load = () =>
+    api("/assignments/mine")
+      .then(setRows)
+      .catch((e) => setError(e.message));
 
-  const [assignments,setAssignments] = useState([]);
+  useEffect(() => {
+    load();
+  }, []);
 
-
-  useEffect(()=>{
-
-    loadAssignments();
-
-  },[]);
-
-
-
-  async function loadAssignments(){
-
-    try{
-
-      const data =
-        await api("/assignments/mine");
-
-      setAssignments(data);
-
-
-    }catch(err){
-
-      alert(err.message);
-
+  const accept = async (id) => {
+    try {
+      await api(`/assignments/${id}/accept`, { method: "POST" });
+      load();
+    } catch (e) {
+      setError(e.message);
     }
+  };
 
-  }
-
-
-
-  async function respond(id, action){
-
-    try{
-
-
-      await api(
-        `/assignments/${id}/${action}`,
-        {
-          method:"POST"
-        }
-      );
-
-
-      alert(
-        `Assignment ${action}`
-      );
-
-
-      loadAssignments();
-
-
-
-    }catch(err){
-
-      alert(err.message);
-
+  const decline = async (id) => {
+    const reason = window.prompt("Reason for declining (optional)");
+    if (reason === null) return;
+    try {
+      await api(`/assignments/${id}/decline`, {
+        method: "POST",
+        body: { reason },
+      });
+      load();
+    } catch (e) {
+      setError(e.message);
     }
+  };
 
-  }
+  return (
+    <div style={{ padding: 20 }}>
+      <h2>My assignments</h2>
+      {error && <p style={{ color: "red" }}>{error}</p>}
+      {rows.length === 0 && !error && <p>No papers assigned to you yet.</p>}
 
-
-
-
-  return(
-
-    <div style={{padding:20}}>
-
-
-      <h2>
-        My Assignments
-      </h2>
-
-
-
-      {assignments.length===0 && (
-
-        <p>
-          No assignments found.
-        </p>
-
-      )}
-
-
-
-      {assignments.map((a)=>(
-
-
+      {rows.map((r) => (
         <div
-
-          key={a.id}
-
-          style={{
-            border:"1px solid gray",
-            padding:15,
-            marginBottom:15
-          }}
-
+          key={r.id}
+          style={{ border: "1px solid gray", padding: 15, marginBottom: 15 }}
         >
-
-          <h3>
-            {a.paper_title}
-          </h3>
-
-
+          <h3>{r.paper_title}</h3>
+          <p>Conference: {r.conference_name}</p>
+          <p>Deadline: {new Date(r.deadline).toLocaleDateString()}</p>
           <p>
-            Conference:
-            {" "}
-            {a.conference_name}
+            Status: {r.status}
+            {r.decline_reason && ` (${r.decline_reason})`}
           </p>
-
-
-          <p>
-            Deadline:
-            {" "}
-            {a.deadline}
-          </p>
-
-
-          <p>
-            Status:
-            {" "}
-            {a.status}
-          </p>
-
-
-
-          {a.status==="assigned" && (
-
+          {r.status === "assigned" && (
             <>
-
-            <button
-              onClick={()=>
-                respond(a.id,"accept")
-              }
-            >
-              Accept
-            </button>
-
-
-            <button
-              onClick={()=>
-                respond(a.id,"decline")
-              }
-            >
-              Decline
-            </button>
-
+              <button onClick={() => accept(r.id)}>Accept</button>{" "}
+              <button onClick={() => decline(r.id)}>Decline</button>
             </>
-
           )}
-
-
-
         </div>
-
-
       ))}
-
-
-
     </div>
-
   );
-
-
 }
