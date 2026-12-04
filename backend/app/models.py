@@ -72,3 +72,13 @@ class Review(Base):
     status = Column(String(20), nullable=False, default="draft")  # draft | submitted
     submitted_at = Column(DateTime)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+class Decision(Base):
+    __tablename__ = "decisions"
+    id = Column(Integer, primary_key=True)
+    paper_id = Column(Integer, ForeignKey("papers.id"), nullable=False, unique=True)  # one decision per paper
+    decision = Column(String(10), nullable=False)  # accept | reject
+    decided_by = Column(Integer, ForeignKey("users.id"), nullable=False)
+    announced = Column(Boolean, nullable=False, default=False)
+    announced_at = Column(DateTime)
+    created_at = Column(DateTime, default=datetime.utcnow)
