@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import Base, engine
 from app import models
-from app.routers import auth, conferences, papers, assignments, test_auth
+from app.routers import auth, conferences, papers, assignments, test_auth, chair_decisions
 
 
 @asynccontextmanager
@@ -17,7 +17,8 @@ async def lifespan(app):
 
 app = FastAPI(
     title="Paper CMS",
-    lifespan=lifespan
+    lifespan=lifespan,
+    telemetry={"logs": False}
 )
 
 
@@ -38,7 +39,8 @@ for r in (
     conferences,
     papers,
     assignments,
-    test_auth
+    test_auth,
+    chair_decisions,
 ):
     app.include_router(r.router)
 

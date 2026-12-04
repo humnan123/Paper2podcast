@@ -45,3 +45,18 @@ def send_chair_response_email(to_email, reviewer_name, paper_title, status, reas
     if status == "declined":
         body += "\nYou can now assign a different reviewer to this paper.\n"
     send_email(to_email, subject, body)
+
+# ---------------------------------------------------------------------------
+# Person 2 (paper approval)
+# ---------------------------------------------------------------------------
+def send_author_decision_email(to_email, author_name, paper_title, conference_name, decision):
+    """Tell the author the announced decision."""
+    link = f"{FRONTEND_URL}/my-papers"
+    subject = f"Decision on your paper: {paper_title}"
+    verdict = "accepted" if decision == "accept" else "not accepted"
+    body = (
+        f"Hello {author_name},\n\n"
+        f'The decision on your paper "{paper_title}" for {conference_name} is: {verdict}.\n\n'
+        f"You can see it here:\n{link}\n"
+    )
+    send_email(to_email, subject, body)
