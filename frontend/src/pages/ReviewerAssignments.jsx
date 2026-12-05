@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../api";
 
 export default function ReviewerAssignments() {
@@ -60,6 +61,9 @@ export default function ReviewerAssignments() {
               <button onClick={() => accept(r.id)}>Accept</button>{" "}
               <button onClick={() => decline(r.id)}>Decline</button>
             </>
+          )}
+          {r.status === "accepted" && (
+            <Link to={`/reviews/${r.id}`}>Open paper and write review</Link>
           )}
         </div>
       ))}
