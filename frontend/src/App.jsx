@@ -1,3 +1,4 @@
+import ReviewPage from "./pages/ReviewPage";
 import { useEffect, useState } from "react";
 import ChairPapers from "./pages/ChairPapers";
 import ReviewerAssignments from "./pages/ReviewerAssignments";
@@ -140,7 +141,7 @@ element={
 
 
 
-{/* Reviewer protected page */}
+{/* Reviewer protected pages */}
 
 <Route
 path="/assignments"
@@ -152,8 +153,18 @@ element={
 />
 
 
+<Route
+path="/reviews/:assignmentId"
+element={
+<Protected allowedRoles={["reviewer"]}>
+<ReviewPage />
+</Protected>
+}
+/>
 
-{/* Chairperson page */}
+
+
+{/* Chairperson protected pages */}
 
 <Route
 path="/chair/papers"
@@ -161,6 +172,19 @@ element={
 <Protected allowedRoles={["chairperson"]}>
 <ChairPapers />
 </Protected>
+<<<<<<< Updated upstream
+=======
+}
+/>
+
+
+<Route
+path="/chair/papers/:paperId"
+element={
+<Protected allowedRoles={["chairperson"]}>
+<ChairPaperDetail />
+</Protected>
+>>>>>>> Stashed changes
 }
 />
 
