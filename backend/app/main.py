@@ -34,7 +34,18 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for r in (auth, conferences, papers, assignments, test_auth, chair_decisions, reviews):
+
+for r in (
+    auth,
+    conferences,
+    papers,
+    assignments,
+    test_auth,
+    chair_decisions,
+    podcasts,
+    reviews,
+):
+  
     app.include_router(r.router)
 
 

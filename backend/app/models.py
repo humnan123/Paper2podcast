@@ -82,3 +82,18 @@ class Decision(Base):
     announced = Column(Boolean, nullable=False, default=False)
     announced_at = Column(DateTime)
     created_at = Column(DateTime, default=datetime.utcnow)
+
+class Podcast(Base):
+    """One podcast per accepted paper. Shared by the whole pipeline:
+    Person 3 fills script/script_status, Person 4 audio_path, Person 5 video_path/status."""
+    __tablename__ = "podcasts"
+    id = Column(Integer, primary_key=True)
+    paper_id = Column(Integer, ForeignKey("papers.id"), nullable=False, unique=True)
+    script = Column(Text)
+    script_status = Column(String(20), nullable=False, default="draft")  # generating | draft | approved | failed
+    error_message = Column(Text)
+    audio_path = Column(String(500))
+    video_path = Column(String(500))
+    status = Column(String(20), nullable=False, default="pending")  # pending | ready | failed
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow)
