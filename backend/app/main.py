@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import Base, engine
 from app import models
-from app.routers import auth, conferences, papers, assignments, test_auth, chair_decisions, reviews
+from app.routers import auth, conferences, papers, assignments, test_auth, chair_decisions, reviews, podcasts
 
 
 @asynccontextmanager
