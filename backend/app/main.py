@@ -6,7 +6,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import Base, engine
 from app import models
+<<<<<<< Updated upstream
 from app.routers import auth, conferences, papers, assignments, test_auth
+=======
+from app.routers import auth, conferences, papers, assignments, test_auth, chair_decisions, reviews
+>>>>>>> Stashed changes
 
 
 @asynccontextmanager
@@ -38,7 +42,13 @@ for r in (
     conferences,
     papers,
     assignments,
+<<<<<<< Updated upstream
     test_auth
+=======
+    test_auth,
+    chair_decisions,
+    reviews
+>>>>>>> Stashed changes
 ):
     app.include_router(r.router)
 
