@@ -22,6 +22,7 @@ import AdminConferences from "./pages/AdminConferences";
 import BrowseConferences from "./pages/BrowseConferences";
 import SubmitPaper from "./pages/SubmitPaper";
 import MyPapers from "./pages/MyPapers";
+import ChairPaperDetail from "./pages/ChairPaperDetail";
 
 
 const Page = ({ title }) => (
@@ -167,16 +168,13 @@ element={
 {/* Chairperson protected pages */}
 
 <Route
-path="/chair/papers"
-element={
-<Protected allowedRoles={["chairperson"]}>
-<ChairPapers />
-</Protected>
-<<<<<<< Updated upstream
-=======
-}
+  path="/chair/papers"
+  element={
+    <Protected allowedRoles={["chairperson"]}>
+      <ChairPapers />
+    </Protected>
+  }
 />
-
 
 <Route
 path="/chair/papers/:paperId"
@@ -184,7 +182,7 @@ element={
 <Protected allowedRoles={["chairperson"]}>
 <ChairPaperDetail />
 </Protected>
->>>>>>> Stashed changes
+
 }
 />
 

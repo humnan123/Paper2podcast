@@ -6,11 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import Base, engine
 from app import models
-<<<<<<< Updated upstream
-from app.routers import auth, conferences, papers, assignments, test_auth
-=======
 from app.routers import auth, conferences, papers, assignments, test_auth, chair_decisions, reviews
->>>>>>> Stashed changes
 
 
 @asynccontextmanager
@@ -21,7 +17,8 @@ async def lifespan(app):
 
 app = FastAPI(
     title="Paper CMS",
-    lifespan=lifespan
+    lifespan=lifespan,
+    telemetry={"logs": False}
 )
 
 
@@ -37,19 +34,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-for r in (
-    auth,
-    conferences,
-    papers,
-    assignments,
-<<<<<<< Updated upstream
-    test_auth
-=======
-    test_auth,
-    chair_decisions,
-    reviews
->>>>>>> Stashed changes
-):
+for r in (auth, conferences, papers, assignments, test_auth, chair_decisions, reviews):
     app.include_router(r.router)
 
 

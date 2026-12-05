@@ -12,7 +12,7 @@ Conference paper management system.
 
 - Figma wireframes: (https://www.figma.com/design/FAuWplknaRKiPz5ohV4YsQ/Paper2podcast-Wireframes?node-id=0-1&t=Q5M8ufdgBykI5wLe-1)
 
-- Live backend: (https://paper-cms-api.onrender.com)
+- Live backend: (https://paper-cms-api.onrender.com/docs)
 
 - Live frontend: (https://paper2podcast.vercel.app/)
 

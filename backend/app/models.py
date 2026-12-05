@@ -60,3 +60,25 @@ class ReviewAssignment(Base):
     responded_at = Column(DateTime)
     decline_reason = Column(Text)
     __table_args__ = (UniqueConstraint("paper_id", "reviewer_id", name="uq_paper_reviewer"),)
+
+class Review(Base):
+    __tablename__ = "reviews"
+    id = Column(Integer, primary_key=True)
+    assignment_id = Column(Integer, ForeignKey("review_assignments.id"), nullable=False, unique=True)
+    paper_id = Column(Integer, ForeignKey("papers.id"), nullable=False)
+    reviewer_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    comments = Column(Text, nullable=False, default="")
+    recommendation = Column(String(20))  # accept | minor_revision | major_revision | reject
+    status = Column(String(20), nullable=False, default="draft")  # draft | submitted
+    submitted_at = Column(DateTime)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+class Decision(Base):
+    __tablename__ = "decisions"
+    id = Column(Integer, primary_key=True)
+    paper_id = Column(Integer, ForeignKey("papers.id"), nullable=False, unique=True)  # one decision per paper
+    decision = Column(String(10), nullable=False)  # accept | reject
+    decided_by = Column(Integer, ForeignKey("users.id"), nullable=False)
+    announced = Column(Boolean, nullable=False, default=False)
+    announced_at = Column(DateTime)
+    created_at = Column(DateTime, default=datetime.utcnow)
