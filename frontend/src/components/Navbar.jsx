@@ -1,11 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
-
   const role = localStorage.getItem("role") || "guest";
   const token = localStorage.getItem("token");
   const navigate = useNavigate();
-
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -13,119 +11,33 @@ export default function Navbar() {
     navigate("/login");
   };
 
-
   return (
-    <nav
-      style={{
-        padding: "15px",
-        borderBottom: "1px solid #ddd"
-      }}
-    >
-
-      <Link to="/">
-        Paper CMS
-      </Link>
-
-
-      {" | "}
-
-      <Link to="/conferences">
-        Conferences
-      </Link>
-
+    <nav className="navbar">
+      <Link to="/" className="brand">Paper CMS</Link>
+      <Link to="/conferences">Conferences</Link>
 
       {!token && (
         <>
-          {" | "}
-
-          <Link to="/login">
-            Login
-          </Link>
-
-          {" | "}
-
-          <Link to="/register">
-            Register
-          </Link>
-
-          {" | "}
-
-          <Link to="/verify-otp">
-            Verify OTP
-          </Link>
+          <Link to="/login">Login</Link>
+          <Link to="/register">Register</Link>
+          <Link to="/verify-otp">Verify OTP</Link>
         </>
       )}
 
-
-      {/* Author options */}
       {role === "author" && (
         <>
-          {" | "}
-
-          <Link to="/submit">
-            Submit Paper
-          </Link>
-
-          {" | "}
-
-          <Link to="/my-papers">
-            My Papers
-          </Link>
+          <Link to="/submit">Submit Paper</Link>
+          <Link to="/my-papers">My Papers</Link>
         </>
       )}
 
+      {role === "reviewer" && <Link to="/assignments">My Assignments</Link>}
+      {role === "chairperson" && <Link to="/chair/papers">Manage Papers</Link>}
+      {role === "admin" && <Link to="/admin/conferences">Admin Conferences</Link>}
 
-      {/* Reviewer options */}
-      {role === "reviewer" && (
-        <>
-          {" | "}
-
-          <Link to="/assignments">
-            My Assignments
-          </Link>
-        </>
-      )}
-
-
-      {/* Chairperson options */}
-      {role === "chairperson" && (
-        <>
-          {" | "}
-
-          <Link to="/chair/papers">
-            Manage Papers
-          </Link>
-        </>
-      )}
-
-
-      {/* Admin options */}
-      {role === "admin" && (
-        <>
-          {" | "}
-
-          <Link to="/admin/conferences">
-            Admin Conferences
-          </Link>
-        </>
-      )}
-
-
-      {token && (
-        <>
-          {" | "}
-
-          <button onClick={logout}>
-            Logout
-          </button>
-        </>
-      )}
-
-
-      <span style={{ marginLeft: "20px" }}>
-        Role: {role}
-      </span>
-
+      <span className="spacer" />
+      <span className="role">{role}</span>
+      {token && <button onClick={logout}>Logout</button>}
     </nav>
   );
 }
