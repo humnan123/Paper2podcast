@@ -14,3 +14,4 @@ python-jose[cryptography]
 opentelemetry-api>=1.28.0
 opentelemetry-sdk>=1.28.0
 pypdf
+edge-tts
