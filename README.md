@@ -10,7 +10,8 @@ Conference paper management system.
 ## Links
 - Trello Board (https://trello.com/b/CiwVs4AJ/cms)
 
-- Figma wireframes: (https://www.figma.com/design/FAuWplknaRKiPz5ohV4YsQ/Paper2podcast-Wireframes?node-id=0-1&t=Q5M8ufdgBykI5wLe-1)
+- Figma wireframes: (https://www.figma.com/design/FAuWplknaRKiPz5ohV4YsQ/Paper2podcast-Wireframes?node-id=0-1&t=Q5M8ufdgBykI5wLe-1
+-                    https://www.figma.com/community/file/1711427078148515066)
 
 - Live backend: (https://paper-cms-api.onrender.com/docs)
 
