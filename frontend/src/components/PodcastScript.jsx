@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
+import PodcastAudio from "./PodcastAudio";
 
 // Chair: generate, read, approve or regenerate the podcast script of an accepted paper.
 export default function PodcastScript({ paperId }) {
@@ -92,7 +93,10 @@ export default function PodcastScript({ paperId }) {
             </p>
           )}
           {status === "approved" && (
-            <p style={{ color: "green" }}>Script approved. The podcast can now be made.</p>
+            <>
+              <p style={{ color: "green" }}>Script approved. The podcast can now be made.</p>
+              <PodcastAudio paperId={paperId} />
+            </>
           )}
         </>
       )}
