@@ -3,21 +3,26 @@ import smtplib
 from email.message import EmailMessage
 
 
+
 def send_email(to_email: str, subject: str, body: str):
     msg = EmailMessage()
 
-    msg["From"] = "noreply@papercms.com"
+    msg["From"] = os.getenv("FROM_EMAIL", os.getenv("SMTP_USER"))
     msg["To"] = to_email
     msg["Subject"] = subject
 
     msg.set_content(body)
 
     with smtplib.SMTP(
-        os.getenv("SMTP_HOST", "mailpit"),
-        int(os.getenv("SMTP_PORT", 1025))
+        os.getenv("SMTP_HOST", "smtp.gmail.com"),
+        int(os.getenv("SMTP_PORT", 587))
     ) as smtp:
+        smtp.starttls()
+        smtp.login(
+            os.getenv("SMTP_USER"),
+            os.getenv("SMTP_PASSWORD")
+        )
         smtp.send_message(msg)
-
 # ---------------------------------------------------------------------------
 # Part 5 (tasks 5.6 and 5.14)
 # ---------------------------------------------------------------------------
