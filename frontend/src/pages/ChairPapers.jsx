@@ -68,8 +68,15 @@ export default function ChairPapers() {
     }
   }
 
-  return (
-    <div style={{ padding: 20 }}>
+
+return (
+  <div
+    style={{
+      padding: 25,
+      background: "#f7f8fc",
+      minHeight: "100vh",
+    }}
+  >
       <h2>Chairperson Papers</h2>
 
       {conferences.length > 1 && (
@@ -94,10 +101,18 @@ export default function ChairPapers() {
       {papers.map((paper) => {
         const paperProgress = progress[paper.id];
         return (
-          <div
-            key={paper.id}
-            style={{ border: "1px solid gray", padding: 15, marginBottom: 15 }}
-          >
+         
+<div
+  key={paper.id}
+  style={{
+    border: "1px solid #ddd",
+    padding: 20,
+    marginBottom: 20,
+    borderRadius: 10,
+    background: "white",
+    boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+  }}
+>
             <h3>{paper.title}</h3>
             <p>Author: {paper.author_name}</p>
             <p>Status: {paper.status}</p>
@@ -140,7 +155,20 @@ export default function ChairPapers() {
                   </option>
                 ))}
               </select>{" "}
-              <button onClick={() => assignReviewer(paper.id)}>Assign</button>
+              
+<button
+  onClick={() => assignReviewer(paper.id)}
+  style={{
+    padding: "8px 16px",
+    borderRadius: 6,
+    border: "none",
+    background: "#2563eb",
+    color: "white",
+    cursor: "pointer",
+  }}
+>
+  Assign Reviewer
+</button>
             </div>
           </div>
         );
