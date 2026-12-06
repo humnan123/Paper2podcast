@@ -1,3 +1,4 @@
+import ReviewPage from "./pages/ReviewPage";
 import { useEffect, useState } from "react";
 import ChairPapers from "./pages/ChairPapers";
 import ReviewerAssignments from "./pages/ReviewerAssignments";
@@ -141,7 +142,7 @@ element={
 
 
 
-{/* Reviewer protected page */}
+{/* Reviewer protected pages */}
 
 <Route
 path="/assignments"
@@ -153,24 +154,35 @@ element={
 />
 
 
-
-{/* Chairperson page */}
-
 <Route
-path="/chair/papers"
+path="/reviews/:assignmentId"
 element={
-<Protected allowedRoles={["chairperson"]}>
-<ChairPapers />
+<Protected allowedRoles={["reviewer"]}>
+<ReviewPage />
 </Protected>
-
 }
 />
+
+
+
+{/* Chairperson protected pages */}
+
+<Route
+  path="/chair/papers"
+  element={
+    <Protected allowedRoles={["chairperson"]}>
+      <ChairPapers />
+    </Protected>
+  }
+/>
+
 <Route
 path="/chair/papers/:paperId"
 element={
 <Protected allowedRoles={["chairperson"]}>
 <ChairPaperDetail />
 </Protected>
+
 }
 />
 

@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import Base, engine
 from app import models
-from app.routers import auth, conferences, papers, assignments, test_auth, chair_decisions
+from app.routers import auth, conferences, papers, assignments, test_auth, chair_decisions, reviews, podcasts
 
 
 @asynccontextmanager
@@ -34,6 +34,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 for r in (
     auth,
     conferences,
@@ -41,7 +42,10 @@ for r in (
     assignments,
     test_auth,
     chair_decisions,
+    podcasts,
+    reviews,
 ):
+  
     app.include_router(r.router)
 
 

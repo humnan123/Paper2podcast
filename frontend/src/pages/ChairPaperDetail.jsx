@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api } from "../api";
+import PodcastScript from "../components/PodcastScript";
 
 export default function ChairPaperDetail() {
   const { paperId } = useParams();
@@ -83,6 +84,8 @@ export default function ChairPaperDetail() {
       <button onClick={save} disabled={saved || reviews.length === 0}>Save</button>{" "}
       <button onClick={announce} disabled={!saved || announced}>Announce</button>
       {announced && <p>Already announced.</p>}
+
+      {announced && decision === "accept" && <PodcastScript paperId={paperId} />}
     </div>
   );
 }
