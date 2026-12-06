@@ -99,3 +99,16 @@ class Podcast(Base):
     status = Column(String(20), nullable=False, default="pending")  # pending | ready | failed
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow)
+
+
+audio_status = Column(
+    String(20),
+    nullable=False,
+    default="pending"
+)  # pending | generating | ready | failed
+
+checkpoint = Column(
+    String(30),
+    nullable=False,
+    default="script_done"
+)  # script_done | audio_done | video_done
