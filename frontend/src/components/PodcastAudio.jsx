@@ -24,22 +24,26 @@ export default function PodcastAudio({ paperId }) {
 
   const status = podcast ? podcast.audio_status : null;
 
-  // while the audio is being made, check again every 3 seconds
+  // While generating, refresh every 3 seconds.
   useEffect(() => {
     if (status !== "generating") return undefined;
     const timer = setInterval(load, 3000);
     return () => clearInterval(timer);
   }, [status, load]);
 
-  // the audio route needs the login token, so fetch it and play it from a blob
+  // Load the generated audio.
   useEffect(() => {
     if (status !== "ready") return undefined;
+
     let url = "";
+
     fetch(`${BASE}/papers/${paperId}/podcast/audio`, {
-      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
     })
       .then((res) => {
-        if (!res.ok) throw new Error("Could not load the audio");
+        if (!res.ok) throw new Error("Could not load the audio.");
         return res.blob();
       })
       .then((blob) => {
@@ -47,6 +51,7 @@ export default function PodcastAudio({ paperId }) {
         setAudioUrl(url);
       })
       .catch((err) => setError(err.message));
+
     return () => {
       if (url) URL.revokeObjectURL(url);
     };
@@ -55,8 +60,13 @@ export default function PodcastAudio({ paperId }) {
   const generate = async () => {
     setError("");
     setBusy(true);
+
     try {
-      setPodcast(await api(`/papers/${paperId}/podcast/audio`, { method: "POST" }));
+      setPodcast(
+        await api(`/papers/${paperId}/podcast/audio`, {
+          method: "POST",
+        })
+      );
     } catch (err) {
       setError(err.message);
     } finally {
@@ -64,34 +74,91 @@ export default function PodcastAudio({ paperId }) {
     }
   };
 
-  if (!podcast) return error ? <p style={{ color: "red" }}>{error}</p> : null;
+  if (!podcast) {
+    return error ? <p style={{ color: "red" }}>{error}</p> : null;
+  }
 
   return (
-    <div style={{ marginTop: 16 }}>
-      <h3>Podcast audio</h3>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+    <div
+      style={{
+        marginTop: 20,
+        padding: 20,
+        border: "1px solid #ddd",
+        borderRadius: 10,
+        background: "#fff",
+        boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+      }}
+    >
+      <h3 style={{ marginTop: 0 }}>🎙️ Podcast Audio</h3>
 
-      {status === "none" && (
-        <button onClick={generate} disabled={busy}>Generate audio</button>
+      <p style={{ marginBottom: 16 }}>
+        <strong>Status:</strong>{" "}
+        {status === "none" && "⚪ Not generated"}
+        {status === "generating" && "🟡 Generating"}
+        {status === "ready" && "🟢 Ready"}
+        {status === "failed" && "🔴 Failed"}
+      </p>
+
+      {error && (
+        <p style={{ color: "red", marginBottom: 16 }}>
+          {error}
+        </p>
       )}
 
-      {status === "generating" && <p>Making the audio... this can take a minute or two.</p>}
+      {status === "none" && (
+        <button onClick={generate} disabled={busy}>
+          {busy ? "Generating..." : "Generate Audio"}
+        </button>
+      )}
+
+      {status === "generating" && (
+        <p>⏳ Generating podcast audio... Please wait.</p>
+      )}
 
       {status === "failed" && (
         <>
-          <p style={{ color: "red" }}>Audio failed: {podcast.audio_error}</p>
+          <p style={{ color: "red" }}>
+            Audio generation failed.
+            {podcast.audio_error && (
+              <>
+                <br />
+                <small>{podcast.audio_error}</small>
+              </>
+            )}
+          </p>
+
           <button onClick={generate} disabled={busy}>
-            Try again (continues where it stopped)
+            {busy ? "Retrying..." : "Try Again"}
           </button>
         </>
       )}
 
-      {status === "ready" &&
-        (audioUrl ? (
-          <audio controls src={audioUrl} style={{ width: "100%" }} />
-        ) : (
-          <p>Loading audio...</p>
-        ))}
+      {status === "ready" && (
+        <>
+          <p
+            style={{
+              color: "green",
+              fontWeight: "bold",
+              marginBottom: 10,
+            }}
+          >
+            ✅ Audio generated successfully.
+          </p>
+
+          {audioUrl ? (
+            <audio
+              controls
+              src={audioUrl}
+              style={{
+                width: "100%",
+                marginTop: 8,
+              }}
+            />
+          ) : (
+            <p>Loading audio...</p>
+          )}
+        </>
+      )}
     </div>
   );
 }
