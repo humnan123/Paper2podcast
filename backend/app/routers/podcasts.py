@@ -177,3 +177,43 @@ def get_audio(
     if podcast is None or not podcast.audio_path or not Path(podcast.audio_path).exists():
         raise HTTPException(status_code=404, detail="No audio yet")
     return FileResponse(podcast.audio_path, media_type="audio/mpeg")
+
+
+# ----------------------------------------------------------------- Person 5: video
+@router.post("/papers/{paper_id}/podcast/video", status_code=202)
+def start_video(
+    paper_id: int,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+    user=Depends(chair_or_admin),
+):
+    paper = _paper_for(db, paper_id, user)
+    podcast = db.query(models.Podcast).filter(models.Podcast.paper_id == paper.id).with_for_update().first()
+    if podcast is None or podcast.script_status != "approved":
+        raise HTTPException(status_code=400, detail="The script must be approved before video can be generated")
+    if not podcast.audio_path or podcast.audio_status != "ready":
+        raise HTTPException(status_code=400, detail="Podcast audio must be ready before video can be generated")
+    if podcast.status == "ready" and podcast.video_path and Path(podcast.video_path).exists():
+        raise HTTPException(status_code=409, detail="The video is already generated")
+    if podcast.status == "generating" and (_utcnow() - (podcast.updated_at or _utcnow())) < STUCK_AFTER:
+        raise HTTPException(status_code=409, detail="The video is already being generated")
+
+    podcast.status = "generating"
+    podcast.updated_at = _utcnow()
+    db.commit()
+    db.refresh(podcast)
+    background_tasks.add_task(video_gen.generate_video, paper.id, sessionmaker(bind=db.get_bind()))
+    return _podcast_dict(paper.id, podcast)
+
+
+@router.get("/papers/{paper_id}/podcast/video")
+def get_video(
+    paper_id: int,
+    db: Session = Depends(get_db),
+    user=Depends(chair_or_admin),
+):
+    paper = _paper_for(db, paper_id, user)
+    podcast = db.query(models.Podcast).filter(models.Podcast.paper_id == paper.id).first()
+    if podcast is None or not podcast.video_path or not Path(podcast.video_path).exists():
+        raise HTTPException(status_code=404, detail="No video yet")
+    return FileResponse(podcast.video_path, media_type="video/mp4")
